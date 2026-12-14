@@ -1,6 +1,6 @@
 # Huginn 2차 — S7comm 해독
 
-- 상태: **A단계 완료 · B단계 설계 승인** (2026-09-05). rev7 · 리뷰 5라운드 · 블로커 23건 반영
+- 상태: **A단계 완료 · B단계 구현 완료** (2026-09-05, 머지 `5a00bb3`). rev7 · 리뷰 5라운드 · 블로커 23건 반영
 - 판정 결과는 §9 에 기록했다. 수치는 `samples/README.md`
 - 선행: [1차 설계](2026-09-05-huginn-design.md) · 저장소 `yggdrasil-iiot/huginn` · Java 17 · Apache-2.0
 
