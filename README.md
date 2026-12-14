@@ -173,9 +173,9 @@ Cross-checked against **tshark 4.6.8** on three [4SICS ICS Lab](https://www.netr
 | Check | tshark | Huginn | |
 |---|---:|---:|---|
 | Total frames · non-TCP packets (151020) | 246,137 · 37,197 | 246,137 · 37,197 | match |
-| Modbus request packets (151022) | 49,767 | 49,767 | match |
+| Modbus request packets (151022) | 49,776 | 49,767 | 9 apart, not explained |
 | S7 requests, ROSCTR 1 (all three) | 23,732 / 86,403 / 53,217 | 23,732 / 86,403 / 53,217 | **exact** |
-| Responses (Modbus 49,787 · S7 163,351) | — | **0 observed** | by design |
+| Responses (Modbus 49,786 · S7 163,351) | — | **0 observed** | by design |
 | 1200SYM addresses (151020) | `area2 0x0052` · LID 16×9 · 17×1 · 18×8 | `sym:m/16`×9 · `sym:m/17`×1 · `sym:m/18`×8 | field-level match |
 | FC 43 device identification (151022) | `read_device_id` 1 ×19 · 2 ×5 | 19 · 2 reported | consistent |
 
