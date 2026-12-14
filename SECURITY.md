@@ -57,13 +57,16 @@ in [`samples/README.md`](samples/README.md). They are stated positions, not undi
   purpose, and it means a determined sender can arrange to be under-reported.
 - **CONTROL is verified synthetically only** and over-classifies: the eight S7 control function
   codes are classified wholesale because the sub-service string is not parsed.
-- **S7comm-plus is not decoded**, which is what S7-1200/1500 speak natively. Neither is Modbus
-  FC 43 MEI 13, which stays `UNDECIDABLE` by choice.
+- **S7comm-plus is not decoded from a pcap**, which is what S7-1200/1500 speak natively. It is
+  read only from Zeek ICSNPP `s7comm_plus.log` (`--zeek-log`), where only requests (opcode `0x31`)
+  are observed. Modbus FC 43 MEI 13 is not decoded either and stays `UNDECIDABLE` by choice.
 - **Judgment is IP-based**, so a bypass behind a serial gateway — different unit IDs on one IP —
   is invisible.
 - **`objectRef` is evidence, not judgment.** It never influences the verdict.
-- **Not wired to Bifrost.** Huginn reads its own `CommunicationPolicy`; there is no reference to a
-  governed registry in its code.
+- **No code link to Bifrost.** Huginn reads its own `CommunicationPolicy`; no Huginn code refers
+  to Bifrost or a governed registry. Bifrost can project a policy fragment
+  (`gates conduit-project`) that Huginn reads as an ordinary policy file, and the
+  equipment-to-address binding in that fragment is declared by a person.
 
 A report that one of these is exploitable in a specific, non-obvious way is welcome. "It does not
 detect protocol X" on its own is coverage, and coverage is already reported next to every verdict.
