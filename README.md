@@ -173,13 +173,13 @@ Cross-checked against **tshark 4.6.8** on three [4SICS ICS Lab](https://www.netr
 | Check | tshark | Huginn | |
 |---|---:|---:|---|
 | Total frames · non-TCP packets (151020) | 246,137 · 37,197 | 246,137 · 37,197 | match |
-| Modbus request packets (151022) | 49,776 | 49,767 | 9 apart, not explained |
+| Modbus request packets (151022) | 49,776 | 49,767 | 9 apart; different units, explained |
 | S7 requests, ROSCTR 1 (all three) | 23,732 / 86,403 / 53,217 | 23,732 / 86,403 / 53,217 | **exact** |
 | Responses (Modbus 49,786 · S7 163,351) | — | **0 observed** | by design |
 | 1200SYM addresses (151020) | `area2 0x0052` · LID 16×9 · 17×1 · 18×8 | `sym:m/16`×9 · `sym:m/17`×1 · `sym:m/18`×8 | field-level match |
 | FC 43 device identification (151022) | `read_device_id` 1 ×19 · 2 ×5 | 19 · 2 reported | consistent |
 
-That last row counts *findings*, not packets: the three unreported device-ID-2 requests went to peers the policy declares, so they are allowed and produce no finding. Every other row compares like with like.
+That last row counts *findings*, not packets: the three unreported device-ID-2 requests went to peers the policy declares, so they are allowed and produce no finding. The Modbus request row also compares different units (tshark counts packets; Huginn counts request frames plus `UNDECIDABLE` markers), and `samples/README.md` accounts for all 9. The remaining rows compare like with like.
 
 Findings on real data include an **unregistered host writing to a PLC over S7** and a **device-enumeration sweep** — one host probing six PLCs in turn with Read Device Identification.
 
