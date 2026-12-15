@@ -43,7 +43,7 @@ java -jar cli/target/huginn.jar capture.pcap examples/policy.yaml
 
 **정책의 출처.** 직접 작성하거나, Bifrost가 관리하는 장비라면 생성한다. `gates conduit-project <registry> --edge <ip> --bind <equipment>=<ip>`를 실행하면 관리 대상 엣지만 그 장비에 쓸 수 있다는 정책 조각이 정확히 이 형식으로 출력되며, Huginn은 이를 수정 없이 읽는다(Huginn 코드에는 Bifrost 관련 부분이 전혀 없고, 파일 하나만 경계를 넘는다). 이 조각의 헤더에 적힌 두 가지는 여기서도 짚고 넘어갈 만하다. 장비-주소 바인딩은 네트워크 트래픽에서 탐지한 것이 아니라 **사람이 선언한 것**이며, 이 파일은 **조각**이다 — 누가 *쓸* 수 있는지만 적혀 있고 누가 정당하게 *읽을* 수 있는지는 적혀 있지 않으므로, 단독으로 실행하지 말고 현장 정책에 병합해야 한다. 그러면 다른 호스트가 엣지가 쓰지도 않는 프로토콜로 관리 대상 장비에 쓰는 행위가 바로 이 도구가 찾아내려는 우회다. 4SICS 캡처 파일을 대상으로 Bifrost의 [`run-huginn-seam-gate.sh`](https://github.com/yggdrasil-iiot/bifrost/blob/main/scripts/run-huginn-seam-gate.sh)에서 종단 간으로 입증됐다.
 
-정책은 기본 차단(deny-by-default)이다. 명시한 통신만 허용한다([`examples/policy.yaml`](examples/policy.yaml)):
+정책은 기본 차단(deny-by-default)이다. 명시한 통신만 허용한다([`examples/policy.yaml`](examples/policy.yaml) 발췌; 파일에는 READ 전용 규칙을 둔 historian 피어도 있음):
 
 ```yaml
 version: 1
